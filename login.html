@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - DIJEY CELL Point of Sale</title>
+  <meta name="description" content="Halaman Login Sistem Point of Sale Dijey Cell">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+  <!-- BRAND HEADER / LOGO -->
+  <div class="login-brand-wrapper">
+    <h1 class="login-brand-title">DIJEY CELL</h1>
+    <div class="login-brand-subtitle">POINT OF SALE</div>
+  </div>
+
+  <!-- LOGIN CARD -->
+  <div class="login-card">
+    <div class="login-card-header">
+      Silahkan Login
+    </div>
+
+    <div class="login-card-body">
+      <!-- SUCCESS ALERT (Anda telah keluar) -->
+      <div class="login-alert login-alert-success" id="loginAlert">
+        <span id="loginAlertText">Anda telah keluar</span>
+        <button type="button" class="btn-close-alert" id="btnCloseAlert" aria-label="Tutup">&times;</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" autocomplete="off">
+        <div class="login-form-group">
+          <label class="login-label" for="usernameInput">Username</label>
+          <input 
+            type="text" 
+            class="login-input" 
+            id="usernameInput" 
+            name="username" 
+            placeholder="Masukkan username Anda" 
+            required 
+            autofocus
+          >
+        </div>
+
+        <div class="login-form-group">
+          <label class="login-label" for="passwordInput">Password</label>
+          <input 
+            type="password" 
+            class="login-input" 
+            id="passwordInput" 
+            name="password" 
+            placeholder="Masukkan password Anda" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-login-submit" id="btnLoginSubmit">
+          Login
+        </button>
+      </form>
+    </div>
+
+    <div class="login-card-footer">
+      Copyright 2020 Dijey Cell • Secure POS System
+    </div>
+  </div>
+
+  <!-- SPLASH / ANIMASI TEKS LOGO DIJEY CELL -->
+  <div class="splash-overlay" id="loginSplashOverlay" aria-hidden="true">
+    <div class="splash-content splash-letters-wrapper">
+      <div class="dijey-word">
+        <span class="dijey-letter" style="--i:0">D</span>
+        <span class="dijey-letter" style="--i:1">I</span>
+        <span class="dijey-letter" style="--i:2">J</span>
+        <span class="dijey-letter" style="--i:3">E</span>
+        <span class="dijey-letter" style="--i:4">Y</span>
+      </div>
+      <div class="dijey-space"></div>
+      <div class="dijey-word">
+        <span class="dijey-letter" style="--i:5">C</span>
+        <span class="dijey-letter" style="--i:6">E</span>
+        <span class="dijey-letter" style="--i:7">L</span>
+        <span class="dijey-letter" style="--i:8">L</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watermark like in original system screenshot -->
+  <div class="watermark-hint">
+    Activate Windows<br>
+    <span style="font-size: 10px;">Go to Settings to activate Windows.</span>
+  </div>
+
+  <!-- Database & Scripts -->
+  <script src="js/data.js?v=14.0"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const alertBox = document.getElementById('loginAlert');
+      const alertText = document.getElementById('loginAlertText');
+      const btnCloseAlert = document.getElementById('btnCloseAlert');
+      const form = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('usernameInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const submitBtn = document.getElementById('btnLoginSubmit');
+
+      // Konfigurasi Proteksi Brute-Force Login
+      const MAX_ATTEMPTS = 5;
+      const LOCKOUT_SECONDS = 30;
+      let countdownTimer = null;
+
+      function checkLockout() {
+        const lockoutUntil = parseInt(localStorage.getItem('dijey_lockout_until') || '0', 10);
+        const now = Date.now();
+        if (lockoutUntil > now) {
+          const remainingSec = Math.ceil((lockoutUntil - now) / 1000);
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = '0.6';
+          submitBtn.style.cursor = 'not-allowed';
+          showAlert(`Akses dikunci sementara karena 5x gagal login. Tunggu ${remainingSec} detik.`, 'danger');
+
+          clearInterval(countdownTimer);
+          countdownTimer = setInterval(() => {
+            const curRem = Math.ceil((parseInt(localStorage.getItem('dijey_lockout_until') || '0', 10) - Date.now()) / 1000);
+            if (curRem <= 0) {
+              clearInterval(countdownTimer);
+              localStorage.removeItem('dijey_lockout_until');
+              localStorage.removeItem('dijey_failed_attempts');
+              submitBtn.disabled = false;
+              submitBtn.style.opacity = '1';
+              submitBtn.style.cursor = 'pointer';
+              alertBox.style.display = 'none';
+            } else {
+              showAlert(`Akses dikunci sementara karena 5x gagal login. Tunggu ${curRem} detik.`, 'danger');
+            }
+          }, 1000);
+          return true;
+        }
+        return false;
+      }
+
+      checkLockout();
+
+      // Check query parameter for logout or custom message
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('msg')) {
+        alertText.textContent = urlParams.get('msg');
+        alertBox.style.display = 'flex';
+      }
+
+      // Close alert handler
+      if (btnCloseAlert) {
+        btnCloseAlert.addEventListener('click', () => {
+          alertBox.style.display = 'none';
+        });
+      }
+
+      // Handle Login submit
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (checkLockout()) return;
+
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!username) {
+          showAlert('Silahkan masukkan username Anda.', 'danger');
+          return;
+        }
+
+        const users = DB.getUsers();
+        // Match username case-insensitively
+        const user = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+
+        if (user) {
+          const userPassword = String(user.password || '');
+          const inputPassword = String(password || '');
+          
+          // Cocokkan password yang diinput persis dengan password yang dibuat oleh user
+          if (userPassword === inputPassword) {
+            // Berhasil login: reset counter brute force
+            localStorage.removeItem('dijey_failed_attempts');
+            localStorage.removeItem('dijey_lockout_until');
+
+            // Save active session
+            sessionStorage.setItem('dijey_logged_in', 'true');
+            sessionStorage.setItem('dijey_user', JSON.stringify(user));
+            
+            // Tampilkan animasi logo Dijey Cell sebelum redirect ke dashboard
+            const splash = document.getElementById('loginSplashOverlay');
+            if (splash) {
+              splash.classList.add('show');
+              setTimeout(() => {
+                window.location.href = 'index.html';
+              }, 1800);
+            } else {
+              window.location.href = 'index.html';
+            }
+            return;
+          } else {
+            handleFailedAttempt('Password yang Anda masukkan salah!');
+            passwordInput.focus();
+          }
+        } else {
+          handleFailedAttempt('Username atau password tidak cocok!');
+          usernameInput.focus();
+        }
+      });
+
+      function handleFailedAttempt(baseMsg) {
+        let failed = parseInt(localStorage.getItem('dijey_failed_attempts') || '0', 10) + 1;
+        localStorage.setItem('dijey_failed_attempts', String(failed));
+
+        if (failed >= MAX_ATTEMPTS) {
+          localStorage.setItem('dijey_lockout_until', String(Date.now() + (LOCKOUT_SECONDS * 1000)));
+          checkLockout();
+        } else {
+          const sisa = MAX_ATTEMPTS - failed;
+          showAlert(`${baseMsg} (Percobaan gagal: ${failed}/${MAX_ATTEMPTS})`, 'danger');
+        }
+      }
+
+      function showAlert(msg, type = 'success') {
+        alertText.textContent = msg;
+        alertBox.className = 'login-alert ' + (type === 'danger' ? 'login-alert-danger' : 'login-alert-success');
+        alertBox.style.display = 'flex';
+      }
+    });
+  </script>
+</body>
+</html>

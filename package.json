@@ -1,0 +1,12 @@
+{
+  "name": "dijey-cell-pos",
+  "version": "1.1.0",
+  "description": "Point of Sale Web App for Dijey Cell - Mobile Friendly",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["pos", "mobile-friendly", "dijey-cell", "inventory"],
+  "author": "Dijey Cell",
+  "license": "ISC"
+}

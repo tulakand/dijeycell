@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#5865f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>DIJEY CELL - Point Of Sale</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. LOGIN VIEW (Matching Screenshot 1)
+       ========================================================================= -->
+  <div id="login-container" class="login-page">
+    <div class="login-brand-container">
+      <div class="login-logo-circle">
+        <span>S</span>
+      </div>
+      <div class="login-brand-title">DIJEY CELL</div>
+      <div class="login-brand-subtitle">POINT OF SALE</div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-card-title">Silahkan Login</div>
+      <div id="login-alert" style="display: none; padding: 10px 14px; background-color: #fee2e2; border: 1px solid #f87171; color: #b91c1c; border-radius: 4px; font-size: 13px; margin-bottom: 16px;"></div>
+      <form id="form-login">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username</label>
+          <input type="text" id="login-username" class="form-control" autocomplete="username" placeholder="Masukkan username" required autofocus value="manager">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Masukkan password" required value="1234">
+        </div>
+        <button type="submit" class="btn-login" id="btn-submit-login">Login</button>
+      </form>
+      <div style="margin-top: 14px; padding: 8px 10px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; font-size: 11px; color: #166534; line-height: 1.5;">
+        <div><strong>Info Akses Pengguna:</strong></div>
+        <div>• <strong>Manager Toko:</strong> user <code>manager</code> / pass <code>1234</code></div>
+        <div>• <strong>Investor:</strong> user <code>investor</code> / pass <code>1234</code></div>
+      </div>
+      <div class="login-footer">
+        Copyright 2020 Dijey Cell
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN APP CONTAINER (Matching Screenshots 2, 3, 4, 5)
+       ========================================================================= -->
+  <div id="main-app" class="app-container" style="display: none;">
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="app-sidebar">
+      <div class="sidebar-header">
+        DIJEY CELL
+      </div>
+
+      <div class="sidebar-content">
+        <div class="sidebar-section-title">MENU</div>
+        <div class="sidebar-nav-item active" data-view="dashboard">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet"></span>
+            <span>Dashboard</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section-title">DATA MASTER</div>
+        <div class="sidebar-nav-item" data-view="kelola-user">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet"></span>
+            <span>Kelola User</span>
+          </div>
+        </div>
+        <div class="sidebar-nav-item" data-view="data-barang">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet"></span>
+            <span>Data Barang</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section-title">TRANSAKSI</div>
+        
+        <!-- Barang Masuk Accordion -->
+        <div class="sidebar-dropdown" id="dropdown-group-masuk">
+          <div class="sidebar-nav-item" data-accordion="dropdown-group-masuk">
+            <div class="sidebar-nav-left">
+              <span class="sidebar-bullet"></span>
+              <span>Barang Masuk</span>
+            </div>
+            <span class="sidebar-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </div>
+          <div class="sidebar-submenu">
+            <div class="sidebar-sub-item" data-view="data-barang-masuk">Data Barang Masuk</div>
+            <div class="sidebar-sub-item" data-view="barang-masuk-all">Barang Masuk All</div>
+          </div>
+        </div>
+
+        <!-- Barang Keluar Accordion -->
+        <div class="sidebar-dropdown" id="dropdown-group-keluar">
+          <div class="sidebar-nav-item" data-accordion="dropdown-group-keluar">
+            <div class="sidebar-nav-left">
+              <span class="sidebar-bullet"></span>
+              <span>Barang Keluar</span>
+            </div>
+            <span class="sidebar-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </div>
+          <div class="sidebar-submenu">
+            <div class="sidebar-sub-item" data-view="data-barang-keluar">Data Barang Keluar</div>
+            <div class="sidebar-sub-item" data-view="barang-keluar-all">Barang Keluar All</div>
+          </div>
+        </div>
+
+        <!-- Cash Accordion -->
+        <div class="sidebar-dropdown" id="dropdown-group-cash">
+          <div class="sidebar-nav-item" data-accordion="dropdown-group-cash">
+            <div class="sidebar-nav-left">
+              <span class="sidebar-bullet"></span>
+              <span>Cash</span>
+            </div>
+            <span class="sidebar-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </div>
+          <div class="sidebar-submenu">
+            <div class="sidebar-sub-item" data-view="data-cash">Data Cash</div>
+            <div class="sidebar-sub-item" data-view="cash-all">Cash All</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section-title">LAPORAN</div>
+        <div class="sidebar-nav-item" data-view="laporan-harian">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet" style="background:#22c55e;"></span>
+            <span style="font-weight: 700; color: #22c55e;">Laporan Harian</span>
+          </div>
+        </div>
+        <div class="sidebar-nav-item" data-view="laporan-bulanan">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet" style="background:#38bdf8;"></span>
+            <span style="font-weight: 700; color: #38bdf8;">Laporan Bulanan</span>
+          </div>
+        </div>
+        <div class="sidebar-nav-item" data-view="laporan-masuk">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet"></span>
+            <span>Laporan Barang Masuk</span>
+          </div>
+        </div>
+        <div class="sidebar-nav-item" data-view="laporan-keluar">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet"></span>
+            <span>Laporan Barang Keluar</span>
+          </div>
+        </div>
+        <div class="sidebar-nav-item" data-view="laporan-transaksi">
+          <div class="sidebar-nav-left">
+            <span class="sidebar-bullet"></span>
+            <span>Laporan Transaksi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-sidebar-logout" id="btn-logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- Top Navbar -->
+      <header class="app-topbar">
+        <button id="btn-toggle-sidebar" class="topbar-toggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="topbar-user" id="topbar-user-menu">
+          <div class="topbar-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <span class="topbar-username" id="topbar-current-user">administrator</span>
+          <i class="fa-solid fa-caret-down" style="font-size: 11px;"></i>
+
+          <div class="topbar-dropdown-menu" id="user-dropdown">
+            <div class="topbar-dropdown-item" id="dropdown-profile">
+              <i class="fa-solid fa-id-badge"></i>
+              <span>Profil Pengguna</span>
+            </div>
+            <div class="topbar-dropdown-item" id="dropdown-logout" style="color: var(--btn-danger);">
+              <i class="fa-solid fa-power-off"></i>
+              <span>Logout</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="page-container">
+
+        <!-- VIEW: DASHBOARD (Screenshot 2) -->
+        <section id="view-dashboard" class="app-view">
+          <div class="page-header-card">
+            <h1 class="page-title">Dashboard</h1>
+          </div>
+
+          <div class="welcome-card">
+            Selamat Datang di Aplikasi Point of Sale Dijey Cell
+          </div>
+
+          <div class="stat-cards-grid">
+            <!-- Total Assets -->
+            <div class="stat-card">
+              <div class="stat-card-title">Total Assets</div>
+              <div class="stat-card-body">
+                <div class="stat-card-icon-box">
+                  <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+                <div class="stat-card-info">
+                  <span class="stat-card-subtext">Balance</span>
+                  <span class="stat-card-amount" id="stat-total-assets">Rp 87.350</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash on Hand -->
+            <div class="stat-card">
+              <div class="stat-card-title">Cash on Hand</div>
+              <div class="stat-card-body">
+                <div class="stat-card-icon-box">
+                  <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+                <div class="stat-card-info">
+                  <span class="stat-card-subtext">Balance</span>
+                  <span class="stat-card-amount" id="stat-cash-on-hand">Rp 24.700</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Saldo -->
+            <div class="stat-card">
+              <div class="stat-card-title">Total Saldo</div>
+              <div class="stat-card-body">
+                <div class="stat-card-icon-box">
+                  <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+                <div class="stat-card-info">
+                  <span class="stat-card-subtext">Balance</span>
+                  <span class="stat-card-amount" id="stat-total-saldo">Rp 112.050</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions & Recent Inventory -->
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Stok Barang Terbaru</div>
+              <button class="btn btn-cyan btn-sm" onclick="app.navigate('data-barang')">
+                <i class="fa-solid fa-eye"></i> Lihat Semua Barang
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table" id="dashboard-recent-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Merk HP</th>
+                    <th>Tipe HP</th>
+                    <th>Harga Beli</th>
+                    <th>Keterangan</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-recent-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: KELOLA USER (Screenshot 3) -->
+        <section id="view-kelola-user" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Kelola User</h1>
+            <div class="page-breadcrumb">Kelola User</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Data User</div>
+              <button class="btn btn-cyan" id="btn-go-tambah-user">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="user-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="user-search-input">Search:</label>
+                <input type="text" id="user-search-input" placeholder="Cari nama / username...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>No. HP</th>
+                    <th>Role</th>
+                    <th style="width: 150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="user-page-info">Showing 1 to 2 of 2 entries</div>
+              <div class="pagination-nav" id="user-pagination-nav">
+                <!-- Pagination buttons -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: TAMBAH USER (Screenshot 4) -->
+        <section id="view-tambah-user" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Tambah User</h1>
+            <div class="page-breadcrumb">Kelola User / Tambah User</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-title" style="margin-bottom: 22px;">Form Tambah User</div>
+
+            <form id="form-tambah-user">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="add-user-name">Nama</label>
+                  <input type="text" id="add-user-name" class="form-control" required placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-user-nohp">No Handphone</label>
+                  <input type="text" id="add-user-nohp" class="form-control" placeholder="Contoh: 089123123123">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-user-email">Email</label>
+                  <input type="email" id="add-user-email" class="form-control" placeholder="user@gmail.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-user-username">Username</label>
+                  <input type="text" id="add-user-username" class="form-control" required placeholder="Masukkan username unik">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-user-password">Password</label>
+                  <input type="password" id="add-user-password" class="form-control" required placeholder="Masukkan password">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="add-user-confirm-password">Konfirmasi Password</label>
+                  <input type="password" id="add-user-confirm-password" class="form-control" required placeholder="Ulangi password">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Role</label>
+                  <div class="form-radio-group">
+                    <label class="radio-label">
+                      <input type="radio" name="user-role" value="Administrator"> Administrator
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="user-role" value="Pegawai" checked> Pegawai
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer-actions">
+                <button type="button" class="btn btn-gray" id="btn-cancel-tambah-user">
+                  <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <button type="reset" class="btn btn-red">
+                  <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+                <button type="submit" class="btn btn-blue">
+                  <i class="fa-solid fa-floppy-disk"></i> Simpan
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW: DATA BARANG (Screenshot 5) -->
+        <section id="view-data-barang" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Data Barang</h1>
+            <div class="page-breadcrumb">Kelola Barang</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div>
+                <div class="content-box-title">Data Barang</div>
+                <div class="content-box-summary" style="margin-top: 8px;">
+                  <div>Total Assets : <span id="barang-summary-assets">Rp 87.350,00</span></div>
+                  <div>Total Stok &nbsp;&nbsp;: <span id="barang-summary-stok">50 Unit</span></div>
+                </div>
+              </div>
+              <button class="btn btn-cyan" id="btn-modal-tambah-barang">
+                <i class="fa-solid fa-plus"></i> Tambah Barang
+              </button>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="barang-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="barang-search-input">Search:</label>
+                <input type="text" id="barang-search-input" placeholder="Cari merk / tipe HP...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Merk HP</th>
+                    <th>Tipe HP</th>
+                    <th>Harga Beli</th>
+                    <th>Keterangan</th>
+                    <th style="width: 150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="barang-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="barang-page-info">Showing 1 to 10 of 50 entries</div>
+              <div class="pagination-nav" id="barang-pagination-nav">
+                <!-- Pagination buttons -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 1: DATA BARANG MASUK (Screenshot 1)
+             ========================================================================= -->
+        <section id="view-data-barang-masuk" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Data Barang Masuk</h1>
+            <div class="page-breadcrumb">Data Barang Masuk</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Data Barang Masuk</div>
+              <button class="btn btn-cyan" onclick="app.openModalMasuk()">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <!-- Filter Bulan (Screenshot 1) -->
+            <div class="filter-month-container">
+              <label class="filter-month-label">Pilih Bulan</label>
+              <div class="filter-month-group">
+                <select id="masuk-filter-bulan" class="filter-month-select">
+                  <option value="October 2026" selected>October 2026</option>
+                  <option value="September 2026">September 2026</option>
+                  <option value="August 2026">August 2026</option>
+                </select>
+                <button type="button" class="btn-filter" id="btn-filter-masuk">
+                  <i class="fa-solid fa-filter"></i> Filter
+                </button>
+              </div>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="masuk-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="masuk-search-input">Search:</label>
+                <input type="text" id="masuk-search-input" placeholder="Cari merk / tipe HP...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Tanggal Masuk</th>
+                    <th>Merk HP</th>
+                    <th>Tipe HP</th>
+                    <th>Harga Beli</th>
+                    <th>Keterangan</th>
+                    <th style="width: 150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="masuk-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="masuk-page-info">Showing 1 to 10 of 101 entries</div>
+              <div class="pagination-nav" id="masuk-pagination-nav"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 2: BARANG MASUK ALL (Screenshot 2)
+             ========================================================================= -->
+        <section id="view-barang-masuk-all" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Barang Masuk All</h1>
+            <div class="page-breadcrumb">Data Barang Masuk</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Data Barang Masuk</div>
+              <button class="btn btn-cyan" onclick="app.openModalMasuk()">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="masuk-all-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="masuk-all-search-input">Search:</label>
+                <input type="text" id="masuk-all-search-input" placeholder="Cari merk / tipe HP...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Tanggal Masuk</th>
+                    <th>Merk HP</th>
+                    <th>Tipe HP</th>
+                    <th>Harga Beli</th>
+                    <th>Keterangan</th>
+                    <th style="width: 150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="masuk-all-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="masuk-all-page-info">Showing 1 to 10 of 101 entries</div>
+              <div class="pagination-nav" id="masuk-all-pagination-nav"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 3: DATA BARANG KELUAR (Screenshot 3)
+             ========================================================================= -->
+        <section id="view-data-barang-keluar" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Data Barang Keluar</h1>
+            <div class="page-breadcrumb">Data Barang Keluar</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Data Barang Keluar</div>
+              <button class="btn btn-cyan" onclick="app.openModalKeluar()">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <!-- Filter Bulan (Screenshot 3) -->
+            <div class="filter-month-container">
+              <label class="filter-month-label">Pilih Bulan</label>
+              <div class="filter-month-group">
+                <select id="keluar-filter-bulan" class="filter-month-select">
+                  <option value="October 2026" selected>October 2026</option>
+                  <option value="September 2026">September 2026</option>
+                  <option value="August 2026">August 2026</option>
+                </select>
+                <button type="button" class="btn-filter" id="btn-filter-keluar">
+                  <i class="fa-solid fa-filter"></i> Filter
+                </button>
+              </div>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="keluar-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="keluar-search-input">Search:</label>
+                <input type="text" id="keluar-search-input" placeholder="Cari merk / tipe HP...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Tanggal Keluar</th>
+                    <th>Merk HP</th>
+                    <th>Tipe HP</th>
+                    <th>Harga Beli</th>
+                    <th>Harga Jual</th>
+                    <th>Keterangan</th>
+                    <th style="width: 220px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="keluar-table-body">
+                  <!-- Dynamic rows with Edit, Delete, Cancel buttons -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="keluar-page-info">Showing 1 to 10 of 98 entries</div>
+              <div class="pagination-nav" id="keluar-pagination-nav"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 4: BARANG KELUAR ALL (Screenshot 4)
+             ========================================================================= -->
+        <section id="view-barang-keluar-all" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Barang Keluar All</h1>
+            <div class="page-breadcrumb">Data Barang Keluar</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Data Barang Keluar</div>
+              <button class="btn btn-cyan" onclick="app.openModalKeluar()">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="keluar-all-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="keluar-all-search-input">Search:</label>
+                <input type="text" id="keluar-all-search-input" placeholder="Cari merk / tipe HP...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Tanggal Keluar</th>
+                    <th>Merk HP</th>
+                    <th>Tipe HP</th>
+                    <th>Harga Beli</th>
+                    <th>Harga Jual</th>
+                    <th>Keterangan</th>
+                    <th style="width: 220px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="keluar-all-table-body">
+                  <!-- Dynamic rows with Edit, Delete, Cancel buttons -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="keluar-all-page-info">Showing 1 to 10 of 98 entries</div>
+              <div class="pagination-nav" id="keluar-all-pagination-nav"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 5: DATA CASH (Screenshot 5)
+             ========================================================================= -->
+        <section id="view-data-cash" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Data Cash</h1>
+            <div class="page-breadcrumb">Kelola Cash</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div>
+                <div class="content-box-title">Data Cash</div>
+                <!-- Summary Stats matching Screenshot 5 -->
+                <div class="content-box-summary" style="margin-top: 10px; font-family: monospace; font-size: 13px;">
+                  <div>Total Pemasukan &nbsp;&nbsp;: <span id="cash-summary-in" style="font-weight: 600;">: Rp 31.994.951,00</span></div>
+                  <div>Total Pengeluaran : <span id="cash-summary-out" style="font-weight: 600;">: Rp 31.965.501,00</span></div>
+                  <div>Saldo Terakhir &nbsp;&nbsp;&nbsp;&nbsp;: <span id="cash-summary-saldo" style="font-weight: 600;">: Rp 29.450,00</span></div>
+                </div>
+              </div>
+              <button class="btn btn-cyan" onclick="app.openModalCash()">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <!-- Filter Bulan (Screenshot 5) -->
+            <div class="filter-month-container">
+              <label class="filter-month-label">Pilih Bulan</label>
+              <div class="filter-month-group">
+                <select id="cash-filter-bulan" class="filter-month-select">
+                  <option value="2026-10" selected>October 2026</option>
+                  <option value="2026-09">September 2026</option>
+                  <option value="2026-08">August 2026</option>
+                </select>
+                <button type="button" class="btn-filter" id="btn-filter-cash">
+                  <i class="fa-solid fa-filter"></i> Filter
+                </button>
+              </div>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="cash-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="cash-search-input">Search:</label>
+                <input type="text" id="cash-search-input" placeholder="Cari keterangan / catatan...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Tanggal</th>
+                    <th>Keterangan</th>
+                    <th>Pemasukan</th>
+                    <th>Pengeluaran</th>
+                    <th>Catatan</th>
+                    <th style="width: 150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="cash-table-body">
+                  <!-- Dynamic rows matching Screenshot 5 -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="cash-page-info">Showing 1 to 10 of 226 entries</div>
+              <div class="pagination-nav" id="cash-pagination-nav"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================================
+             VIEW 6: CASH ALL
+             ========================================================================= -->
+        <section id="view-cash-all" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title">Cash All</h1>
+            <div class="page-breadcrumb">Kelola Cash</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title">Semua Data Cash</div>
+              <button class="btn btn-cyan" onclick="app.openModalCash()">
+                <i class="fa-solid fa-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <div class="table-controls">
+              <div class="table-entries">
+                Show
+                <select id="cash-all-page-size">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <div class="table-search">
+                <label for="cash-all-search-input">Search:</label>
+                <input type="text" id="cash-all-search-input" placeholder="Cari keterangan...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">#</th>
+                    <th>Tanggal</th>
+                    <th>Keterangan</th>
+                    <th>Pemasukan</th>
+                    <th>Pengeluaran</th>
+                    <th>Catatan</th>
+                    <th style="width: 150px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="cash-all-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination-footer">
+              <div id="cash-all-page-info">Showing 1 to 10 of 226 entries</div>
+              <div class="pagination-nav" id="cash-all-pagination-nav"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: LAPORAN (MASUK, KELUAR, TRANSAKSI) -->
+        <section id="view-laporan" class="app-view" style="display: none;">
+          <div class="page-header-card">
+            <h1 class="page-title" id="laporan-page-title">Laporan Transaksi</h1>
+            <div class="page-breadcrumb" id="laporan-page-breadcrumb">Laporan / Transaksi</div>
+          </div>
+
+          <div class="content-box">
+            <div class="content-box-header">
+              <div class="content-box-title" id="laporan-box-title">Ringkasan Laporan</div>
+              <button class="btn btn-blue" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Cetak Laporan (Print / PDF)
+              </button>
+            </div>
+            <div id="laporan-content-area">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- App Footer (Matching Screenshot 2, 3, 5) -->
+      <footer class="app-footer">
+        <div>
+          Copyright © 2020 • Dibuat dan Dikembangkan oleh <a href="#">Dijey Cell</a>
+        </div>
+        <div>
+          Version 1.1
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       MODALS
+       ========================================================================= -->
+  <!-- Modal Tambah / Edit Barang -->
+  <div id="modal-barang" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-barang-title">Tambah Data Barang</h3>
+        <button type="button" class="modal-close" onclick="app.closeModal('modal-barang')">&times;</button>
+      </div>
+      <form id="form-modal-barang">
+        <div class="modal-body">
+          <input type="hidden" id="modal-barang-id">
+          <div class="form-group">
+            <label class="form-label" for="modal-merk-hp">Merk HP</label>
+            <input type="text" id="modal-merk-hp" class="form-control" required placeholder="Contoh: Oppo, Samsung, iPhone">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-tipe-hp">Tipe HP</label>
+            <input type="text" id="modal-tipe-hp" class="form-control" required placeholder="Contoh: A54 4/128, 12 ProMax 256">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-harga-beli">Harga Beli (Rp)</label>
+            <input type="number" id="modal-harga-beli" class="form-control" required placeholder="Contoh: 1500 atau 1500000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-harga-jual">Harga Jual (Rp)</label>
+            <input type="number" id="modal-harga-jual" class="form-control" placeholder="Contoh: 1800 atau 1800000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-stok">Jumlah Stok</label>
+            <input type="number" id="modal-stok" class="form-control" value="1" min="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-keterangan">Keterangan (Kondisi/Kelengkapan)</label>
+            <input type="text" id="modal-keterangan" class="form-control" placeholder="Contoh: Full b096, Btg, Segel">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gray" onclick="app.closeModal('modal-barang')">Batal</button>
+          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-save"></i> Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Barang Masuk -->
+  <div id="modal-masuk" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-masuk-title">Tambah Data Barang Masuk</h3>
+        <button type="button" class="modal-close" onclick="app.closeModal('modal-masuk')">&times;</button>
+      </div>
+      <form id="form-modal-masuk">
+        <div class="modal-body">
+          <input type="hidden" id="modal-masuk-id">
+          <div class="form-group">
+            <label class="form-label">Tanggal Masuk</label>
+            <input type="text" id="modal-masuk-tanggal" class="form-control" value="30 October 2026" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Merk HP</label>
+            <input type="text" id="modal-masuk-merk" class="form-control" placeholder="iPhone, Samsung, dll" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipe HP</label>
+            <input type="text" id="modal-masuk-tipe" class="form-control" placeholder="15 Pro 128, A54 4/128, dll" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harga Beli (Rp)</label>
+            <input type="number" id="modal-masuk-harga" class="form-control" placeholder="Contoh: 9700" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Keterangan</label>
+            <input type="text" id="modal-masuk-ket" class="form-control" placeholder="Full. Bh96 imam bray, Btg, dll">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gray" onclick="app.closeModal('modal-masuk')">Batal</button>
+          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-save"></i> Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Barang Keluar -->
+  <div id="modal-keluar" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-keluar-title">Tambah Data Barang Keluar</h3>
+        <button type="button" class="modal-close" onclick="app.closeModal('modal-keluar')">&times;</button>
+      </div>
+      <form id="form-modal-keluar">
+        <div class="modal-body">
+          <input type="hidden" id="modal-keluar-id">
+          <div class="form-group">
+            <label class="form-label">Tanggal Keluar</label>
+            <input type="text" id="modal-keluar-tanggal" class="form-control" value="30 October 2026" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Merk HP</label>
+            <input type="text" id="modal-keluar-merk" class="form-control" placeholder="Tecno, Samsung, iPhone" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipe HP</label>
+            <input type="text" id="modal-keluar-tipe" class="form-control" placeholder="MegaPad 11 8/256, dll" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harga Beli (Rp)</label>
+            <input type="number" id="modal-keluar-beli" class="form-control" placeholder="1800" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harga Jual (Rp)</label>
+            <input type="number" id="modal-keluar-jual" class="form-control" placeholder="2000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Keterangan</label>
+            <input type="text" id="modal-keluar-ket" class="form-control" placeholder="Full 7446, dll">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gray" onclick="app.closeModal('modal-keluar')">Batal</button>
+          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-save"></i> Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Cash -->
+  <div id="modal-cash" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-cash-title">Tambah Data Cash</h3>
+        <button type="button" class="modal-close" onclick="app.closeModal('modal-cash')">&times;</button>
+      </div>
+      <form id="form-modal-cash">
+        <div class="modal-body">
+          <input type="hidden" id="modal-cash-id">
+          <div class="form-group">
+            <label class="form-label">Tanggal</label>
+            <input type="date" id="modal-cash-tanggal" class="form-control" value="2026-10-30" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Keterangan</label>
+            <input type="text" id="modal-cash-ket" class="form-control" placeholder="Jual. Tecno / Beli. iPhone / Operasional" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pemasukan (Rp)</label>
+            <input type="number" id="modal-cash-in" class="form-control" value="0" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pengeluaran (Rp)</label>
+            <input type="number" id="modal-cash-out" class="form-control" value="0" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Catatan</label>
+            <input type="text" id="modal-cash-catatan" class="form-control" value="-">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gray" onclick="app.closeModal('modal-cash')">Batal</button>
+          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-save"></i> Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit User -->
+  <div id="modal-user-edit" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Data User</h3>
+        <button type="button" class="modal-close" onclick="app.closeModal('modal-user-edit')">&times;</button>
+      </div>
+      <form id="form-modal-user-edit">
+        <div class="modal-body">
+          <input type="hidden" id="edit-user-id">
+          <div class="form-group">
+            <label class="form-label">Nama</label>
+            <input type="text" id="edit-user-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="edit-user-username" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">No. HP</label>
+            <input type="text" id="edit-user-nohp" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="edit-user-email" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password Baru (kosongkan jika tidak diubah)</label>
+            <input type="password" id="edit-user-password" class="form-control" placeholder="Password baru">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select id="edit-user-role" class="form-control">
+              <option value="Administrator">Administrator</option>
+              <option value="Pegawai">Pegawai</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gray" onclick="app.closeModal('modal-user-edit')">Batal</button>
+          <button type="submit" class="btn btn-blue"><i class="fa-solid fa-save"></i> Update User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Struk Thermal Penjualan -->
+  <div id="modal-struk" class="modal-overlay">
+    <div class="modal-card" style="max-width: 360px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Struk Kasir Dijey Cell</h3>
+        <button type="button" class="modal-close" onclick="app.closeModal('modal-struk')">&times;</button>
+      </div>
+      <div class="modal-body" style="background-color: #f8fafc; padding: 12px;">
+        <div class="struk-paper" id="struk-print-area">
+          <div class="struk-center" style="font-weight: bold; font-size: 14px;">DIJEY CELL</div>
+          <div class="struk-center">POINT OF SALE</div>
+          <div class="struk-center" style="font-size: 10px; color: #64748b;">HP Second, Baru & Servis</div>
+          <div class="struk-divider"></div>
+          <div class="struk-row"><span>No. Nota:</span><span id="struk-no">-</span></div>
+          <div class="struk-row"><span>Tanggal:</span><span id="struk-tanggal">-</span></div>
+          <div class="struk-row"><span>Kasir:</span><span id="struk-kasir">-</span></div>
+          <div class="struk-row"><span>Pembeli:</span><span id="struk-pembeli">-</span></div>
+          <div class="struk-divider"></div>
+          <div id="struk-items"></div>
+          <div class="struk-divider"></div>
+          <div class="struk-row" style="font-weight: bold; font-size: 13px;"><span>TOTAL:</span><span id="struk-total">-</span></div>
+          <div class="struk-row"><span>Metode:</span><span id="struk-metode">-</span></div>
+          <div class="struk-divider"></div>
+          <div class="struk-center" style="font-size: 10px; margin-top: 8px;">Terima kasih atas kunjungan Anda!</div>
+          <div class="struk-center" style="font-size: 9px; color: #64748b;">Barang yang sudah dibeli tidak dapat ditukar kecuali ada garansi toko.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-gray" onclick="app.closeModal('modal-struk')">Tutup</button>
+        <button type="button" class="btn btn-cyan" onclick="app.printStruk()"><i class="fa-solid fa-print"></i> Cetak Struk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
